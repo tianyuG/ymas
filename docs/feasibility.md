@@ -285,7 +285,7 @@ Tianyu is leaning to **Apache-2.0 for both repos**. Nothing found blocks that. C
 
 | Phase | What | Depends on |
 |---|---|---|
-| 0 | Add `LICENSE` to both repos (in progress separately). | — |
+| 0 | ~~Add `LICENSE` to both repos~~ (done: Apache-2.0). | — |
 | 1 | Toolchain + "hello" SDL2 app on the device as an Onion app: draws the font, reads every button, plays a test tone through the speaker and jack. | — |
 | 2 | Desktop build of the same app; screen framework (tabs, lists, dial widget). | 1 |
 | 3 | Airport search + map view against a fake yaft (local JSON). | 2 |
