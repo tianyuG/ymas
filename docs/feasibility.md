@@ -10,7 +10,7 @@ airport that isn't in yaft's config for a while, change the map view) and **augm
 
 This document covers:
 
-1. Which hardware this targets, and the one thing to check first.
+1. Which hardware this targets.
 2. Ship as an app on Onion, or build a trimmed Linux of our own.
 3. UI toolkit and language.
 4. Sketches of the three screens: airport search, map view, ATC channels.
@@ -25,7 +25,7 @@ placeholder (`yaft:` prefix) and the real names will come from that design.
 
 ## 1. Hardware
 
-### Check first: which Mini Plus is it?
+### Which Mini Plus: the original
 
 There are now **two different machines** sold as "Miyoo Mini Plus":
 
@@ -35,10 +35,9 @@ There are now **two different machines** sold as "Miyoo Mini Plus":
 | RAM | 128 MB DDR3 (in the SoC package) | reported as 128 MB |
 | Onion | supported (4.x) | **not supported, and not planned** |
 
-Everything in sections 2 and 3 assumes the **original SSD202D** model, because the device
-runs Onion today and Onion does not run on the V2. If it turns out to be a V2, section 2
-changes completely (Rockchip has far better mainline Linux support, so a custom build becomes
-the easy path) and section 3 mostly stands.
+**Confirmed:** Tianyu's device is the **original SSD202D Mini Plus, running Onion 4.3.1-1**.
+Everything below targets it. (On a V2, section 2 would change completely: Rockchip has far
+better mainline Linux support, so a custom build would be the easy path.)
 
 ### Original Mini Plus (SSD202D)
 
@@ -286,7 +285,7 @@ Tianyu is leaning to **Apache-2.0 for both repos**. Nothing found blocks that. C
 
 | Phase | What | Depends on |
 |---|---|---|
-| 0 | Confirm device revision (SSD202D vs V2). Pick licence and add `LICENSE` to both repos. | Tianyu |
+| 0 | Add `LICENSE` to both repos (in progress separately). | — |
 | 1 | Toolchain + "hello" SDL2 app on the device as an Onion app: draws the font, reads every button, plays a test tone through the speaker and jack. | — |
 | 2 | Desktop build of the same app; screen framework (tabs, lists, dial widget). | 1 |
 | 3 | Airport search + map view against a fake yaft (local JSON). | 2 |
@@ -296,13 +295,12 @@ Tianyu is leaning to **Apache-2.0 for both repos**. Nothing found blocks that. C
 
 ## Open questions
 
-1. Original Mini Plus or the new V2? (Changes section 2.)
-2. Is there an SDR in the picture for ATC, or will the streams come from elsewhere?
-3. Should the channel list and airport index live in yaft (one place) or on ymas (works when
+1. Is there an SDR in the picture for ATC, or will the streams come from elsewhere?
+2. Should the channel list and airport index live in yaft (one place) or on ymas (works when
    yaft is down)? Recommended: yaft, with a cached copy on ymas.
-4. Should "show airport" be temporary with a timer, or stay until cancelled? The sketch
+3. Should "show airport" be temporary with a timer, or stay until cancelled? The sketch
    assumes a timer, with B to go back early.
-5. C or Rust?
+4. C or Rust?
 
 ## Sources
 
