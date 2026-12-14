@@ -134,6 +134,8 @@ Alternatives considered:
 
 ### Buttons
 
+> Superseded by [ui.md §1](ui.md#1-buttons) (13 Dec 2026): Select opens the main menu, Start the ATC player.
+
 | Button | Global meaning |
 |---|---|
 | D-pad | navigate |
