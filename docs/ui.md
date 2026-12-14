@@ -52,6 +52,34 @@ when Select is let go, not when it is pressed. That costs a fraction of a second
 | Search flight number | §5.2 | always |
 | Search tail number | §5.3 | always |
 | Settings | §6 | always |
+| **Wake yaft** | wakes yaft (§2.1) | only while yaft sleeps through quiet hours; then it is the first item |
+
+### 2.1 Quiet hours
+
+During yaft's quiet hours (`[config.quiet_hours]`) yaft shows "Quiet hour: press a key to
+wake up" on the Inkplate and stops fetching and drawing. ymas sees it in the status
+(`quiet.asleep`) and changes two things:
+
+```
++------------------------------------------------+
+|  ymas                yaft asleep until 07:00   |
+|                                                |
+|   > Wake yaft                                  |
+|     KROA  asleep (quiet hours)                 |
+|     ATC   KROA Tower               ▶ playing   |
+|     Search airport (ICAO)                      |
+|     ...                                        |
++------------------------------------------------+
+```
+
+- **Wake yaft** sits at the top of the main menu. **A** sends the `wake` command; yaft is
+  then awake for `wake_minutes` (15 by default) and the item disappears. The header shows
+  "yaft awake until 23:45" meanwhile.
+- **Current aerodrome** reads "asleep (quiet hours)" with no aircraft count. Opening it shows
+  "yaft is asleep until 07:00. A: wake yaft" instead of the aircraft list, since yaft
+  isn't fetching any. After waking, the list appears once yaft has polled.
+- Searches and showing an airport also wake yaft first (yaft does this itself).
+- ATC audio is unaffected: it comes straight from the stream, not through yaft.
 
 ## 3. Current aerodrome
 
@@ -166,6 +194,7 @@ sources. These screens need more:
 
 | Need | For | Sketch |
 |---|---|---|
+| Wake from quiet hours | §2.1 | `wake` command and `quiet` in the status. **Done in yaft:** `POST /command` with body `wake` works today. |
 | Aircraft list for the current stop | §3 | `GET /api/v1/aircraft`: what yaft already holds from its last poll (hex, callsign, reg, type, route, alt, vrate, gs, track, distance, bearing). No extra upstream calls. |
 | Aircraft details | §3.1, §5.3 | `GET /api/v1/aircraft/<hex or reg>`: the live fields plus adsbdb's aircraft record (owner, photo URLs). yaft already calls adsbdb for routes, so it can cache this. |
 | Change the radius | §3 zoom | `PUT /api/v1/radius {"radius_nm": 25}`: overrides the stop's zoom logic until the stop changes. |
